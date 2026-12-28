@@ -151,8 +151,9 @@ export default function Layout() {
               href: "#"
             }
           ]}
-          copyright="© 2026 Generali Wealth Solutions. 89 Rue Taitbout, 75009 Paris. All rights reserved.
-+33 1 58 38 63 70, support@generali-wealth-solution.com "
+          copyright="© 2026 Generali Wealth Solutions. 89 Rue Taitbout, 75009 Paris. All rights reserved."
+          phone="+33 1 58 38 63 70"
+          email="support@generali-wealth-solution.com"
           successText="Thank you for subscribing to GWS updates."
           sendingText="Sending enquiry..."
           errorText="Unable to send. Please email support@generali-wealth-solution.com."

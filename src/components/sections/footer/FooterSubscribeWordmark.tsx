@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Mail, Phone } from "lucide-react";
 import { useKitMotion } from "@/components/kit/kitMotion";
 import { useSiteForm } from "@/components/kit/submitForm";
 
@@ -16,6 +17,8 @@ type FooterSubscribeWordmarkProps = {
   errorText?: string;
   columns?: Column[];
   socials?: Link[];
+  phone?: string;
+  email?: string;
   copyright?: string;
   className?: string;
 };
@@ -41,6 +44,8 @@ export default function FooterSubscribeWordmark({
     { text: "LinkedIn", href: "#" },
     { text: "Dribbble", href: "#" },
   ],
+  phone,
+  email,
   copyright = "© 2026 Veyra. All rights reserved.",
   className = "",
 }: FooterSubscribeWordmarkProps) {
@@ -123,10 +128,34 @@ export default function FooterSubscribeWordmark({
           transition={{ duration: base, ease }}
           className="mt-[clamp(3rem,6vw,5rem)] h-px origin-left bg-border"
         />
-        <motion.div {...rise(2)} className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright}</p>
+        <motion.div {...rise(2)} className="flex flex-col gap-5 py-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex min-w-0 flex-col gap-3.5">
+            {(phone || email) && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                {phone && (
+                  <a
+                    href={`tel:${phone.replace(/[^+\d]/g, "")}`}
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/90 tabular-nums transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                  >
+                    <Phone aria-hidden="true" size={14} className="shrink-0 text-primary" />
+                    <span className="whitespace-nowrap">{phone}</span>
+                  </a>
+                )}
+                {email && (
+                  <a
+                    href={`mailto:${email}`}
+                    className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-[length:var(--text-small)] text-foreground/90 transition-colors hover:border-primary/40 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                  >
+                    <Mail aria-hidden="true" size={14} className="shrink-0 text-primary" />
+                    <span className="[overflow-wrap:anywhere]">{email}</span>
+                  </a>
+                )}
+              </div>
+            )}
+            <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright}</p>
+          </div>
           {socials.length > 0 && (
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <ul className="flex shrink-0 flex-wrap gap-x-6 gap-y-2">
               {socials.map((social, i) => (
                 <li key={`${social.text}-${i}`}>
                   <a href={social.href} className="whitespace-nowrap text-[length:var(--text-small)] text-muted-foreground transition-colors hover:text-foreground">
